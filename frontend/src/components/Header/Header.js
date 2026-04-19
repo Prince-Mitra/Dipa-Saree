@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import { useCart } from '../../context/CartContext';
-import './Header.css';
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { useCart } from "../../context/CartContext";
+import "./Header.css";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -16,8 +16,8 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -31,19 +31,19 @@ export default function Header() {
         setUserDropdown(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleLogout = () => {
     logout();
-    navigate('/');
+    navigate("/");
   };
 
   const isActive = (path) => location.pathname === path;
 
   return (
-    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+    <header className={`header ${scrolled ? "scrolled" : ""}`}>
       {/* Top announcement bar */}
       <div className="header-top-bar">
         <div className="top-bar-content">
@@ -69,27 +69,56 @@ export default function Header() {
 
           {/* Desktop Nav */}
           <nav className="desktop-nav">
-            <Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>Home</Link>
-            <Link to="/sarees" className={`nav-link ${isActive('/sarees') ? 'active' : ''}`}>Latest Sarees</Link>
+            <Link
+              to="/"
+              className={`nav-link ${isActive("/") ? "active" : ""}`}
+            >
+              Home
+            </Link>
+            <Link
+              to="/sarees"
+              className={`nav-link ${isActive("/sarees") ? "active" : ""}`}
+            >
+              Latest Sarees
+            </Link>
             {user && (
-              <Link to="/cart" className={`nav-link cart-link ${isActive('/cart') ? 'active' : ''}`}>
+              <Link
+                to="/cart"
+                className={`nav-link cart-link ${isActive("/cart") ? "active" : ""}`}
+              >
                 Cart
-                {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+                {cartCount > 0 && (
+                  <span className="cart-badge">{cartCount}</span>
+                )}
               </Link>
             )}
-            <Link to="/contact" className={`nav-link ${isActive('/contact') ? 'active' : ''}`}>Contact</Link>
+            <Link
+              to="/contact"
+              className={`nav-link ${isActive("/contact") ? "active" : ""}`}
+            >
+              Contact
+            </Link>
           </nav>
 
           {/* Auth area */}
           <div className="header-actions">
             {!user && (
-              <Link to="/login" className="btn-header-login">Login</Link>
+              <Link to="/login" className="btn-header-login">
+                Login
+              </Link>
             )}
             {user && (
               <div className="user-menu" ref={dropdownRef}>
-                <button className="user-btn" onClick={() => setUserDropdown(!userDropdown)}>
-                  <span className="user-avatar">{user.name.charAt(0).toUpperCase()}</span>
-                  <span className="user-name hide-mobile">{user.name.split(' ')[0]}</span>
+                <button
+                  className="user-btn"
+                  onClick={() => setUserDropdown(!userDropdown)}
+                >
+                  <span className="user-avatar">
+                    {user.name.charAt(0).toUpperCase()}
+                  </span>
+                  <span className="user-name hide-mobile">
+                    {user.name.split(" ")[0]}
+                  </span>
                   <span className="dropdown-arrow">▾</span>
                 </button>
                 {userDropdown && (
@@ -98,16 +127,30 @@ export default function Header() {
                       <strong>{user.name}</strong>
                       <small>{user.phone}</small>
                     </div>
-                    <Link to="/orders" className="dropdown-item">My Orders</Link>
-                    <Link to="/cart" className="dropdown-item">
-                      My Cart {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+                    <Link to="/orders" className="dropdown-item">
+                      My Orders
                     </Link>
-                    {isAdmin && <>
-                      <hr className="dropdown-divider" />
-                      <Link to="/admin" className="dropdown-item admin-link">Admin Dashboard</Link>
-                    </>}
+                    <Link to="/cart" className="dropdown-item">
+                      My Cart{" "}
+                      {cartCount > 0 && (
+                        <span className="cart-badge">{cartCount}</span>
+                      )}
+                    </Link>
+                    {isAdmin && (
+                      <>
+                        <hr className="dropdown-divider" />
+                        <Link to="/admin" className="dropdown-item admin-link">
+                          Admin Dashboard
+                        </Link>
+                      </>
+                    )}
                     <hr className="dropdown-divider" />
-                    <button onClick={handleLogout} className="dropdown-item logout">Logout</button>
+                    <button
+                      onClick={handleLogout}
+                      className="dropdown-item logout"
+                    >
+                      Logout
+                    </button>
                   </div>
                 )}
               </div>
@@ -115,27 +158,64 @@ export default function Header() {
 
             {/* Hamburger */}
             <button
-              className={`hamburger ${menuOpen ? 'open' : ''}`}
+              className={`hamburger ${menuOpen ? "open" : ""}`}
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
             >
-              <span></span><span></span><span></span>
+              <span></span>
+              <span></span>
+              <span></span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile menu */}
-      <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
+      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
         <nav className="mobile-nav">
-          <Link to="/" className={`mobile-nav-link ${isActive('/') ? 'active' : ''}`}>🏠 Home</Link>
-          <Link to="/sarees" className={`mobile-nav-link ${isActive('/sarees') ? 'active' : ''}`}>🥻 Latest Sarees</Link>
-          {user && <Link to="/cart" className="mobile-nav-link">🛒 Cart {cartCount > 0 && `(${cartCount})`}</Link>}
-          {user && <Link to="/orders" className="mobile-nav-link">📦 My Orders</Link>}
-          <Link to="/contact" className="mobile-nav-link">📞 Contact</Link>
-          {!user && <Link to="/login" className="mobile-nav-link highlight">🔐 Login / Register</Link>}
-          {isAdmin && <Link to="/admin" className="mobile-nav-link admin">⚙️ Admin Panel</Link>}
-          {user && <button onClick={handleLogout} className="mobile-nav-link logout-btn">🚪 Logout</button>}
+          <Link
+            to="/"
+            className={`mobile-nav-link ${isActive("/") ? "active" : ""}`}
+          >
+            🏠 Home
+          </Link>
+          <Link
+            to="/sarees"
+            className={`mobile-nav-link ${isActive("/sarees") ? "active" : ""}`}
+          >
+            🥻 Latest Sarees
+          </Link>
+          {user && (
+            <Link to="/cart" className="mobile-nav-link">
+              🛒 Cart {cartCount > 0 && `(${cartCount})`}
+            </Link>
+          )}
+          {user && (
+            <Link to="/orders" className="mobile-nav-link">
+              📦 My Orders
+            </Link>
+          )}
+          <Link to="/contact" className="mobile-nav-link">
+            📞 Contact
+          </Link>
+          {!user && (
+            <Link to="/login" className="mobile-nav-link highlight">
+              🔐 Login / Register
+            </Link>
+          )}
+          {isAdmin && (
+            <Link to="/admin" className="mobile-nav-link admin">
+              ⚙️ Admin Panel
+            </Link>
+          )}
+          {user && (
+            <button
+              onClick={handleLogout}
+              className="mobile-nav-link logout-btn"
+            >
+              🚪 Logout
+            </button>
+          )}
         </nav>
       </div>
     </header>
