@@ -9,7 +9,7 @@ const OCCASIONS = ['All', 'Wedding', 'Festival', 'Casual', 'Party', 'Office', 'D
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
   const [search, setSearch] = useState(searchParams.get('search') || '');
@@ -43,7 +43,15 @@ export default function ProductsPage() {
   };
 
   const resetFilters = () => {
-    setSearch(''); setCategory('All'); setOccasion('All');
+    setSearch('');
+    setCategory('All');
+    setOccasion('All');
+    setFilterOpen(false);
+  };
+
+  // close filter when clicking outside overlay
+  const handleOverlayClick = () => {
+    setFilterOpen(false);
   };
 
   return (
@@ -61,12 +69,29 @@ export default function ProductsPage() {
         </div>
       </div>
 
+      {/* Dark overlay behind filter on mobile */}
+      {filterOpen && (
+        <div
+          className="filter-overlay"
+          onClick={handleOverlayClick}
+        />
+      )}
+
       <div className="products-layout container">
+
         {/* Filters sidebar */}
         <aside className={`filters-sidebar ${filterOpen ? 'open' : ''}`}>
+
+          {/* Close button inside filter panel */}
           <div className="filters-header">
             <h3>Filters</h3>
-            <button onClick={resetFilters} className="reset-filters">Reset</button>
+            <div style={{display:'flex', gap:'8px'}}>
+              <button onClick={resetFilters} className="reset-filters">Reset</button>
+              <button
+                onClick={() => setFilterOpen(false)}
+                className="close-filter-btn"
+              >✕ Close</button>
+            </div>
           </div>
 
           <div className="filter-group">
@@ -76,7 +101,10 @@ export default function ProductsPage() {
                 <button
                   key={c}
                   className={`filter-pill ${category === c ? 'active' : ''}`}
-                  onClick={() => setCategory(c)}
+                  onClick={() => {
+                    setCategory(c);
+                    setFilterOpen(false);
+                  }}
                 >{c}</button>
               ))}
             </div>
@@ -89,11 +117,15 @@ export default function ProductsPage() {
                 <button
                   key={o}
                   className={`filter-pill ${occasion === o ? 'active' : ''}`}
-                  onClick={() => setOccasion(o)}
+                  onClick={() => {
+                    setOccasion(o);
+                    setFilterOpen(false);
+                  }}
                 >{o}</button>
               ))}
             </div>
           </div>
+
         </aside>
 
         {/* Main content */}

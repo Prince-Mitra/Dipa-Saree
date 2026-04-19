@@ -160,3 +160,37 @@
 /* Skeleton */
 .product-skeleton { background: white; border-radius: 8px; overflow: hidden; }
 .product-skeleton > div:last-child { background: white; }
+/* Dark overlay when filter is open on mobile */
+.filter-overlay {
+  display: none;
+}
+@media (max-width: 900px) {
+  .filter-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 499;
+  }
+}
+
+/* Close button inside filter */
+.close-filter-btn {
+  background: var(--crimson);
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+}
+@media (max-width: 900px) {
+  .close-filter-btn { display: block; }
+}
+
+/* Prevent body scroll when filter open on mobile */
+body.filter-open {
+  overflow: hidden;
+}
