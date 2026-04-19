@@ -1,0 +1,142 @@
+.product-detail-page { background: var(--ivory); padding-bottom: 80px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+.breadcrumb {
+  padding: 20px 0 16px;
+  font-family: var(--font-ui); font-size: 13px;
+  color: var(--charcoal-light); display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+}
+.bc-link { cursor: pointer; color: var(--crimson); }
+.bc-link:hover { text-decoration: underline; }
+.bc-sep { color: var(--gold); }
+
+.pd-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .pd-layout { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ── Gallery ── */
+.pd-gallery { position: sticky; top: 100px; }
+@media (max-width: 800px) { .pd-gallery { position: static; } }
+
+.pd-main-img-wrap {
+  position: relative; border-radius: 8px; overflow: hidden;
+  background: white; box-shadow: var(--shadow-md); margin-bottom: 12px;
+  height: clamp(260px, 72vw, 560px);
+}
+.pd-main-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.pd-main-img-wrap:hover .pd-main-img { transform: scale(1.03); }
+
+/* KEY FIX: horizontal scroll instead of wrapping/squishing */
+.pd-thumbnails {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+.pd-thumbnails::-webkit-scrollbar { height: 4px; }
+.pd-thumbnails::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+.pd-thumb {
+  width: 64px;
+  height: 72px;
+  flex-shrink: 0;          /* never squish */
+  border-radius: 6px; overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.pd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pd-thumb:hover, .pd-thumb.active { border-color: var(--gold); }
+
+@media (max-width: 480px) {
+  .pd-thumb { width: 54px; height: 62px; }
+}
+
+/* ── Info ── */
+.pd-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.pd-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2.4rem);
+  font-weight: 700; color: var(--crimson-dark); margin-bottom: 16px; line-height: 1.2;
+}
+
+.pd-divider { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.pd-divider span:not(.pd-diamond) {
+  display: block; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.pd-divider span:last-child { background: linear-gradient(90deg, transparent, var(--gold)); }
+.pd-diamond {
+  display: block !important; width: 8px !important; height: 8px !important;
+  background: var(--gold) !important; transform: rotate(45deg) !important;
+  flex: none !important;
+}
+
+.pd-description {
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.8;
+  color: var(--charcoal-light); font-style: italic; margin-bottom: 28px;
+}
+
+/* Specs */
+.pd-specs { margin-bottom: 24px; }
+.pd-specs h3 {
+  font-family: var(--font-display); font-size: 16px; color: var(--crimson-dark);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: var(--border-gold);
+}
+.specs-table { width: 100%; border-collapse: collapse; }
+.specs-table td {
+  padding: 9px 12px; font-family: var(--font-ui); font-size: 14px;
+  border-bottom: 1px solid var(--ivory-dark);
+  vertical-align: top;
+}
+.specs-table td:first-child {
+  font-weight: 700; color: var(--charcoal-light);
+  text-transform: uppercase; letter-spacing: 0.5px; font-size: 11px;
+  width: 38%; white-space: nowrap;
+}
+.specs-table td:last-child { color: var(--charcoal); }
+
+/* Notice */
+.pd-notice {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--ivory); border: var(--border-gold); border-radius: 6px;
+  padding: 12px 14px; margin-bottom: 28px;
+}
+.pd-notice p {
+  font-family: var(--font-ui); font-size: 13px; color: var(--charcoal-light);
+  margin: 0; line-height: 1.5;
+}
+
+/* Actions — side by side on most phones, stacked on tiny screens */
+.pd-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.pd-actions .btn-whatsapp,
+.pd-actions .btn-primary {
+  flex: 1; min-width: 140px;
+  justify-content: center; padding: 13px 16px; font-size: 13px;
+}
+.pd-actions .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (max-width: 380px) {
+  .pd-actions { flex-direction: column; }
+  .pd-actions .btn-whatsapp,
+  .pd-actions .btn-primary { min-width: 100%; }
+}
+
+.login-notice {
+  font-family: var(--font-ui); font-size: 13px; color: var(--charcoal-light);
+  text-align: center;
+}
+.login-link { color: var(--crimson); cursor: pointer; font-weight: 700; }
+.login-link:hover { text-decoration: underline; }
+
+.pd-skeleton { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 40px 0; }
+@media (max-width: 800px) { .pd-skeleton { grid-template-columns: 1fr; } }

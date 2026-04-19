@@ -1,0 +1,13 @@
+{
+  "name": "dipa-saree-museum",
+  "version": "1.0.0",
+  "description": "Dipa Saree & Blouse Museum - Full Stack Application",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "seed": "cd backend && npm run seed",
+    "start:backend": "cd backend && npm start"
+  },
+  "private": true
+}
